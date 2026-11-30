@@ -2,17 +2,17 @@ services:
   bd:
     image: mysql
     # environment:
-      # definidos en el archivo .env Creo .env-copia que se debe renombrar a .env
-      # MYSQL_DATABASE: prueba 
-      # MYSQL_USER:     2daw
-      # MYSQL_PASSWORD: 2daw
-      # MYSQL_ROOT_PASSWORD: 2daw
+    # - Definidos en el archivo .env Creo .env-copia que se debe renombrar a .env
+    # MYSQL_DATABASE: prueba
+    # MYSQL_USER:     2daw
+    # MYSQL_PASSWORD: 2daw
+    # MYSQL_ROOT_PASSWORD: 2daw
     env_file:
-      - .env
+      - .env # Aquí están mis credenciales de la BD (nunca se ponen como se ve arriba comentado)
     volumes:
-      - mysql-data:/var/lib/mysql
+      - mysql-data:/var/lib/mysql # Carpeta donde están las bases de datos
     ports:
-      - 3307:3306
+      - 3307:3306 # Poner puerto 3307
 
   php:
     image: vicentett1/php-xdebug:2.0
@@ -38,8 +38,8 @@ services:
     environment:
       - PMA_HOST=BD
 
-
 volumes:
   mysql-data:
-
-
+  # Si queremos un volumen independiente de la compilación ...
+  #external: true
+  #name: "curso2026"
