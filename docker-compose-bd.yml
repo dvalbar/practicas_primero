@@ -12,7 +12,7 @@ services:
     volumes:
       - mysql-data:/var/lib/mysql # Carpeta donde están las bases de datos
     ports:
-      - 3307:3306 # Poner puerto 3307
+      - 3307:3306 # Poner puerto 3306
 
   php:
     image: vicentett1/php-xdebug:2.0
